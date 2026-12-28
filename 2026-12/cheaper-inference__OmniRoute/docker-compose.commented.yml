@@ -1,0 +1,41 @@
+# OmniRoute Docker Compose 中文注释版（基于仓库 docker-compose.yml 精简）
+# 使用前：cp .env.example .env 并填写 JWT_SECRET、API_KEY_SECRET
+
+x-common: &common
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+  restart: unless-stopped
+  stop_grace_period: 40s
+  env_file: .env
+  environment:
+    - DATA_DIR=/app/data                # 必须与下方卷挂载一致
+    - PORT=${PORT:-20128}               # 主服务端口
+    - DASHBOARD_PORT=${DASHBOARD_PORT:-20128}  # Dashboard 端口
+    - API_PORT=${API_PORT:-20129}       # API 端口
+    - API_HOST=${API_HOST:-127.0.0.1}
+    - LIVE_WS_PORT=${LIVE_WS_PORT:-20132}
+    - LIVE_WS_HOST=${LIVE_WS_HOST:-127.0.0.1}
+    - REDIS_URL=${REDIS_URL:-redis://redis:6379}
+    - NODE_OPTIONS=--max-old-space-size=2048  # 编码代理场景建议 8192+
+  volumes:
+    - ./data:/app/data                  # 数据持久化
+  healthcheck:
+    test: ["CMD", "node", "healthcheck.mjs"]
+    interval: 30s
+    timeout: 5s
+    retries: 3
+    start_period: 180s
+
+services:
+  redis:
+    image: docker.io/library/redis:8.8.5-alpine
+    # 内置 Redis，用于限流与缓存
+
+  # 启动命令示例：
+  # docker compose --profile base up -d
+  # docker compose --profile web up -d   # Web Cookie 供应商
+  # docker compose --profile cli up -d   # 容器内 CLI
+  # docker compose --profile base --profile memory up -d  # 加 Qdrant
+  # docker compose --profile base --profile bifrost up -d # 加 Bifrost

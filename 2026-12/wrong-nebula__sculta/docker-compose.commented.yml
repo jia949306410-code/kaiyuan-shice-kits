@@ -1,0 +1,11 @@
+# Sculta 仓库未提供 docker-compose 文件。
+# 官方 Dockerfile 使用 rust:1.83-alpine 构建，最终阶段为 FROM scratch，
+# 用于构建 sculta-server（可选 HTTP 服务器）。
+# 如需容器化运行，可参考以下等价命令（非官方 compose）：
+#
+# 构建镜像：
+#   docker build -t sculta-server .
+# 运行（端口未在仓库中声明，请按实际 --help 输出调整）：
+#   docker run --rm sculta-server --help
+#
+# 注意：仓库未声明任何环境变量和端口，请勿自行添加未验证的配置。

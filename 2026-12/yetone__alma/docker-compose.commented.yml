@@ -1,0 +1,22 @@
+# 说明：yetone/alma 仓库未提供官方 Docker 镜像或 docker-compose 文件。
+# 以下为基于 README 构建流程的参考示例，并非官方发布，请自行评估。
+# 如需容器化，可参考以下思路：
+
+# services:
+#   alma-server:
+#     build:
+#       context: .
+#       dockerfile: Dockerfile  # 需自行编写
+#     ports:
+#       - "23001:23001"  # alma-server 默认起始端口
+#     environment:
+#       - SENTRY_DSN=${SENTRY_DSN:-}
+#       - VITE_SENTRY_DSN=${VITE_SENTRY_DSN:-}
+#       - SENTRY_DEBUG=${SENTRY_DEBUG:-false}
+#       - VITE_SENTRY_DEBUG=${VITE_SENTRY_DEBUG:-false}
+#       - SENTRY_AUTH_TOKEN=${SENTRY_AUTH_TOKEN:-}
+#       - VITE_PUBLIC_POSTHOG_KEY=${VITE_PUBLIC_POSTHOG_KEY:-}
+#       - VITE_PUBLIC_POSTHOG_HOST=${VITE_PUBLIC_POSTHOG_HOST:-}
+#     restart: unless-stopped
+
+# 注意：官方未提供 Dockerfile，以上仅为示意，请勿直接用于生产。

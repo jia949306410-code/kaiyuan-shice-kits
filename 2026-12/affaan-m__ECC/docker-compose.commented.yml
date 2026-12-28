@@ -1,0 +1,17 @@
+# 本项目未提供 docker-compose 文件，ECC 以 Node.js CLI 与各 harness 插件形式运行。
+# 如需容器化运行辅助脚本，可参考以下最小示例（非官方，仅作环境隔离参考）：
+#
+# services:
+#   ecc-cli:
+#     image: node:18-bookworm
+#     working_dir: /workspace
+#     volumes:
+#       - ./:/workspace
+#       - ~/.claude:/root/.claude
+#     environment:
+#       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+#       - GITHUB_TOKEN=${GITHUB_TOKEN}
+#       - ECC_AGENT_DATA_HOME=/root/.claude
+#     command: ["npx", "ecc-universal@2.2.3", "setup"]
+#
+# 注意：官方未验证容器路径，生产环境请优先使用宿主机 Node.js 18+ 直接安装。

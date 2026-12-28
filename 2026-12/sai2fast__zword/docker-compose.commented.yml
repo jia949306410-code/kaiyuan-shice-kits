@@ -1,0 +1,16 @@
+# Zword 未提供官方 Docker 镜像，以下为基于源码构建的参考 Dockerfile（非官方）
+# 如需容器化运行，可参考以下步骤：
+# 1. 克隆仓库并构建
+# 2. 使用多阶段构建减小体积
+
+# 示例 Dockerfile（仅供参考，非官方提供）
+# FROM rust:1.98 as builder
+# WORKDIR /app
+# COPY . .
+# RUN cargo build --release
+# FROM debian:bookworm-slim
+# COPY --from=builder /app/target/release/zword /usr/local/bin/
+# COPY --from=builder /app/target/release/zword-mcp /usr/local/bin/
+# ENTRYPOINT ["zword-mcp"]
+
+# 注意：Zword 官方未提供 Docker 镜像，请以源码构建或预编译包为准。

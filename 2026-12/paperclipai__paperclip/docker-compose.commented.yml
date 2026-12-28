@@ -1,0 +1,37 @@
+# 说明：仓库未提供官方 docker-compose，以下为基于 Dockerfile 与 .env.example 自行编排的参考模板。
+# 镜像需自行构建：docker build -t paperclip:local .
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: paperclip
+      POSTGRES_PASSWORD: paperclip
+      POSTGRES_DB: paperclip
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  paperclip:
+    build: .
+    depends_on:
+      - postgres
+    environment:
+      # 数据库连接串，指向上面 postgres 服务
+      DATABASE_URL: postgres://paperclip:paperclip@postgres:5432/paperclip
+      # 服务监听端口
+      PORT: "3100"
+      # 是否由服务端托管前端静态资源
+      SERVE_UI: "false"
+      # 认证签名密钥，生产环境必须替换
+      BETTER_AUTH_SECRET: change-me
+      # 工具动作签名密钥，生产环境必须替换
+      PAPERCLIP_TOOL_ACTION_SIGNING_SECRET: change-me-too
+      # 运行失败上报开关
+      PAPERCLIP_SENTRY_RUN_FAILURES: "off"
+    ports:
+      - "3100:3100"
+
+volumes:
+  pgdata:
