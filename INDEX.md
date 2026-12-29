@@ -2,6 +2,7 @@
 
 | 日期 | 项目 | Stars | 目录路径 |
 | :--- | :--- | :---: | :--- |
+| 2026-12-29 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 277016 | `2026-12/NousResearch__hermes-agent` |
 | 2026-12-28 | [yetone/alma](https://github.com/yetone/alma) | 6965 | `2026-12/yetone__alma` |
 | 2026-12-27 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | 53907 | `2026-12/BaaRai__ARTEX` |
 | 2026-12-26 | [sai2fast/zword](https://github.com/sai2fast/zword) | 6569 | `2026-12/sai2fast__zword` |

@@ -1,0 +1,41 @@
+# 环境变量说明（仅列仓库已出现项）
+
+## 权限映射
+- HERMES_UID：容器内用户映射的宿主机 UID，默认 10000
+- HERMES_GID：容器内用户映射的宿主机 GID，默认 10000
+
+## API Server
+- API_SERVER_KEY：开启 OpenAI 兼容 API Server 时的鉴权 Key，必填
+- 需同时设置 API_SERVER_HOST=0.0.0.0 才会对外监听
+
+## Microsoft Teams
+- TEAMS_CLIENT_ID / TEAMS_CLIENT_SECRET / TEAMS_TENANT_ID：Bot 注册信息
+- TEAMS_ALLOWED_USERS：允许访问的用户列表
+- TEAMS_PORT：监听端口，默认 3978
+
+## Google Chat
+- GOOGLE_CHAT_PROJECT_ID：GCP 项目 ID
+- GOOGLE_CHAT_SUBSCRIPTION_NAME：订阅名
+- GOOGLE_CHAT_SERVICE_ACCOUNT_JSON：SA JSON 在容器内的挂载路径
+- GOOGLE_CHAT_ALLOWED_USERS：允许访问的用户列表
+
+## 浏览器工具
+- BROWSERBASE_PROXIES：代理配置
+- BROWSERBASE_ADVANCED_STEALTH：高级隐身开关
+- BROWSER_SESSION_TIMEOUT：会话超时
+- BROWSER_INACTIVITY_TIMEOUT：无操作超时
+
+## 调试开关（排错时临时开启）
+- WEB_TOOLS_DEBUG
+- VISION_TOOLS_DEBUG
+- MOA_TOOLS_DEBUG
+- IMAGE_TOOLS_DEBUG
+
+## 模型 Key（.env.example 中示例）
+- OPENROUTER_API_KEY
+- FIREWORKS_API_KEY
+- NOVITA_API_KEY / NOVITA_BASE_URL
+- NVIDIA_API_KEY / NVIDIA_BASE_URL
+- GOOGLE_API_KEY / GEMINI_API_KEY / GEMINI_BASE_URL
+
+注意：LLM_MODEL 已不再从 .env 读取，默认模型请在 ~/.hermes/config.yaml 的 model.default 修改。

@@ -1,0 +1,45 @@
+# Hermes Agent 中文注释版 docker-compose
+# 启动：HERMES_UID=$(id -u) HERMES_GID=$(id -g) docker compose up -d
+
+services:
+  gateway:
+    build: .                      # 使用仓库 Dockerfile 构建
+    image: hermes-agent           # 构建后的镜像名
+    container_name: hermes
+    restart: unless-stopped
+    network_mode: host            # 复用宿主机网络，无需端口映射
+    volumes:
+      - ~/.hermes:/opt/data       # 数据目录挂载，配置与记忆都在这里
+    environment:
+      - HERMES_UID=${HERMES_UID:-10000}   # 宿主机 UID 映射
+      - HERMES_GID=${HERMES_GID:-10000}   # 宿主机 GID 映射
+      # 如需对外提供 OpenAI 兼容 API，取消下面两行注释（KEY 必填）
+      # - API_SERVER_HOST=0.0.0.0
+      # - API_SERVER_KEY=${API_SERVER_KEY}
+      # Microsoft Teams 网关，按需取消注释
+      # - TEAMS_CLIENT_ID=${TEAMS_CLIENT_ID}
+      # - TEAMS_CLIENT_SECRET=${TEAMS_CLIENT_SECRET}
+      # - TEAMS_TENANT_ID=${TEAMS_TENANT_ID}
+      # - TEAMS_ALLOWED_USERS=${TEAMS_ALLOWED_USERS}
+      # - TEAMS_PORT=${TEAMS_PORT:-3978}
+      # Google Chat 网关，SA JSON 需先挂载进容器再填路径
+      # - GOOGLE_CHAT_PROJECT_ID=${GOOGLE_CHAT_PROJECT_ID}
+      # - GOOGLE_CHAT_SUBSCRIPTION_NAME=${GOOGLE_CHAT_SUBSCRIPTION_NAME}
+      # - GOOGLE_CHAT_SERVICE_ACCOUNT_JSON=${GOOGLE_CHAT_SERVICE_ACCOUNT_JSON}
+      # - GOOGLE_CHAT_ALLOWED_USERS=${GOOGLE_CHAT_ALLOWED_USERS}
+    command: ["gateway", "run"]
+
+  dashboard:
+    image: hermes-agent
+    container_name: hermes-dashboard
+    restart: unless-stopped
+    network_mode: host
+    depends_on:
+      - gateway
+    volumes:
+      - ~/.hermes:/opt/data
+    environment:
+      - HERMES_UID=${HERMES_UID:-10000}
+      - HERMES_GID=${HERMES_GID:-10000}
+    # 仅监听本机，远程请用 ssh -L 9119:localhost:9119 服务器
+    command: ["dashboard", "--host", "127.0.0.1", "--no-open"]
