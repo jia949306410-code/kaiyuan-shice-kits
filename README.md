@@ -19,6 +19,7 @@
 
 | 日期 | 开源项目 | Stars | 中文部署包 |
 | :--- | :--- | :---: | :--- |
+| 2026-12-30 | [morluto/rea](https://github.com/morluto/rea) | 515710 | [中文部署包](2026-12/morluto__rea/README_CN.md) |
 | 2026-12-29 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 277016 | [中文部署包](2026-12/NousResearch__hermes-agent/README_CN.md) |
 | 2026-12-28 | [yetone/alma](https://github.com/yetone/alma) | 6965 | [中文部署包](2026-12/yetone__alma/README_CN.md) |
 | 2026-12-27 | [BaaRai/ARTEX](https://github.com/BaaRai/ARTEX) | 53907 | [中文部署包](2026-12/BaaRai__ARTEX/README_CN.md) |

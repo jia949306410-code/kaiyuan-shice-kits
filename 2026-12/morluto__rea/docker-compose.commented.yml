@@ -1,0 +1,2 @@
+# 本项目未提供 Docker 镜像，无需 docker-compose。
+# 请使用 npx rea-agents setup 进行安装。
