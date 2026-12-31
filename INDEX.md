@@ -2,6 +2,7 @@
 
 | 日期 | 项目 | Stars | 目录路径 |
 | :--- | :--- | :---: | :--- |
+| 2026-12-31 | [stablyai/orca](https://github.com/stablyai/orca) | 226077 | `2026-12/stablyai__orca` |
 | 2026-12-30 | [morluto/rea](https://github.com/morluto/rea) | 515710 | `2026-12/morluto__rea` |
 | 2026-12-29 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 277016 | `2026-12/NousResearch__hermes-agent` |
 | 2026-12-28 | [yetone/alma](https://github.com/yetone/alma) | 6965 | `2026-12/yetone__alma` |
