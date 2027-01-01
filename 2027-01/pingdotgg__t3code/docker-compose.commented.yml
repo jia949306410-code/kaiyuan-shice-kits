@@ -1,0 +1,17 @@
+# 仓库未提供官方 docker-compose，以下为基于 CLI 安装方式的参考说明（非官方）
+# 如需容器化，请自行基于 Node.js 镜像构建，并确保挂载代码目录与代理配置
+# 注意：T3 Code 官方推荐直接使用 CLI 或桌面端，容器化需自行处理代理登录态
+#
+# 示例（仅供参考，非仓库提供）：
+# services:
+#   t3code:
+#     image: node:22-slim
+#     working_dir: /app
+#     volumes:
+#       - ./workspace:/workspace
+#       - ~/.t3:/root/.t3
+#     environment:
+#       - T3CODE_RELAY_URL=https://relay.t3.codes
+#     command: sh -c "npx t3@latest"
+#     ports:
+#       - "3000:3000"

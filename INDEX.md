@@ -2,6 +2,7 @@
 
 | 日期 | 项目 | Stars | 目录路径 |
 | :--- | :--- | :---: | :--- |
+| 2027-01-01 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | 119582 | `2027-01/pingdotgg__t3code` |
 | 2026-12-31 | [stablyai/orca](https://github.com/stablyai/orca) | 226077 | `2026-12/stablyai__orca` |
 | 2026-12-30 | [morluto/rea](https://github.com/morluto/rea) | 515710 | `2026-12/morluto__rea` |
 | 2026-12-29 | [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) | 277016 | `2026-12/NousResearch__hermes-agent` |
