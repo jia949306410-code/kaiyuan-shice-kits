@@ -19,6 +19,7 @@
 
 | 日期 | 开源项目 | Stars | 中文部署包 |
 | :--- | :--- | :---: | :--- |
+| 2027-01-02 | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | 118268 | [中文部署包](2027-01/heygen-com__hyperframes/README_CN.md) |
 | 2027-01-01 | [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | 119582 | [中文部署包](2027-01/pingdotgg__t3code/README_CN.md) |
 | 2026-12-31 | [stablyai/orca](https://github.com/stablyai/orca) | 226077 | [中文部署包](2026-12/stablyai__orca/README_CN.md) |
 | 2026-12-30 | [morluto/rea](https://github.com/morluto/rea) | 515710 | [中文部署包](2026-12/morluto__rea/README_CN.md) |
